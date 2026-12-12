@@ -4,7 +4,8 @@ import pygame
 
 #funcionamiento de la nave
 class Nave():
-    def __init__(self,pantalla):
+    def __init__(self, configuraciones,pantalla):
+        self.configuraciones = configuraciones
         self.pantalla = pantalla
         self.height = 100
         self.width = 80
@@ -16,9 +17,13 @@ class Nave():
         self.pantalla_rect = pantalla.get_rect()
 
         #posicion inicial
-        self.rect.centery = self.pantalla_rect.centerx
+        self.rect.centery = self.pantalla_rect.centery
         self.rect.centerx = self.pantalla_rect.centerx
         self.rect.bottom = self.pantalla_rect.bottom
+
+        #Almacenar un valor decimal para el centro de la nave
+        self.centerx = float(self.rect.centerx)
+        self.centery =float (self.rect.centery)
 
         #funcionamiento del movimiento
         self.moving_right = False
@@ -28,14 +33,15 @@ class Nave():
 
     def update(self):
         if self.moving_right:
-            self.rect.centerx +=1
+            self.centerx += self.configuraciones.factor_velocidad_nave
         if self.moving_left:
-            self.rect.centerx -=1
+            self.centerx -=self.configuraciones.factor_velocidad_nave
         if self.moving_down:
-            self.rect.centery +=1
+            self.centery +=self.configuraciones.factor_velocidad_nave
         if self.moving_up:
-            self.rect.centery -=1
-        
+            self.centery -=self.configuraciones.factor_velocidad_nave
+        self.rect.centerx = self.centerx
+        self.rect.centery = self.centery
     def blitme(self):
         #mostrar la nave en la ubicación
         self.pantalla.blit(self.imagen,self.rect)

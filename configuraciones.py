@@ -6,3 +6,6 @@ class Configuraciones():
         self.screen_height = 600
         self.bg = pygame.image.load("Imagenes/Espacio.jpg")
         self.bg =pygame.transform.scale(self.bg, (self.screen_width, self.screen_height))
+
+        #Configuración velocidades de la nave
+        self.factor_velocidad_nave = 0.5

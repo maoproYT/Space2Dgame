@@ -14,9 +14,9 @@ def run_game():
          las_configuraciones.screen_height))
     
     #set_caption establece la barra de título
-    pygame.display.set_caption("Pablo aventuras")
+    pygame.display.set_caption("el espacio cideral")
     
-    navecita = Nave(pantalla)
+    navecita = Nave(las_configuraciones,pantalla)
     
 
     
