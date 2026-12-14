@@ -32,13 +32,14 @@ class Nave():
         self.moving_up = False
 
     def update(self):
-        if self.moving_right:
+        #el funcionamiento del movimiento
+        if self.moving_right and self.rect.right < self.pantalla_rect.right:
             self.centerx += self.configuraciones.factor_velocidad_nave
-        if self.moving_left:
+        if self.moving_left and self.rect.left > self.pantalla_rect.left:
             self.centerx -=self.configuraciones.factor_velocidad_nave
-        if self.moving_down:
+        if self.moving_down and self.rect.bottom < self.pantalla_rect.bottom:
             self.centery +=self.configuraciones.factor_velocidad_nave
-        if self.moving_up:
+        if self.moving_up and self.rect.top > self.pantalla_rect.top:
             self.centery -=self.configuraciones.factor_velocidad_nave
         self.rect.centerx = self.centerx
         self.rect.centery = self.centery
