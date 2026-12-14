@@ -32,15 +32,17 @@ class Nave():
         self.moving_up = False
 
     def update(self):
-        #el funcionamiento del movimiento
+        #el funcionamiento del movimiento y limitantes
         if self.moving_right and self.rect.right < self.pantalla_rect.right:
             self.centerx += self.configuraciones.factor_velocidad_nave
-        if self.moving_left and self.rect.left > self.pantalla_rect.left:
+        if self.moving_left and self.rect.left >0:
             self.centerx -=self.configuraciones.factor_velocidad_nave
         if self.moving_down and self.rect.bottom < self.pantalla_rect.bottom:
             self.centery +=self.configuraciones.factor_velocidad_nave
         if self.moving_up and self.rect.top > self.pantalla_rect.top:
             self.centery -=self.configuraciones.factor_velocidad_nave
+
+        #Actualizarlo desde self.center
         self.rect.centerx = self.centerx
         self.rect.centery = self.centery
     def blitme(self):
