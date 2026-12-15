@@ -1,7 +1,8 @@
 import sys
 import pygame   
+from bala import Bala
 
-def verificar_eventos_keydown(event,nave):
+def verificar_eventos_keydown(event, configuraciones, pantalla, nave, balas):
      #pulsaciones de teclas
      if event.key == pygame.K_RIGHT:
           nave.moving_right = True
@@ -11,6 +12,12 @@ def verificar_eventos_keydown(event,nave):
           nave.moving_up = True
      if event.key == pygame.K_DOWN:
           nave.moving_down = True
+     if event.key == pygame.K_SPACE:
+          nueva_bala = Bala(configuraciones, pantalla, nave)
+          balas.add(nueva_bala)
+     elif event.key == pygame.K_q:
+          sys.exit()
+          
 
 def verificar_eventos_keyup(event,nave):
       #Cuando no se usa el teclado
@@ -22,26 +29,24 @@ def verificar_eventos_keyup(event,nave):
           nave.moving_up = False
       if event.key == pygame.K_DOWN:
           nave.moving_down = False
+
      
-def verificar_eventos(nave):
-    #responder al uso del teclado
+def verificar_eventos(configuraciones, pantalla, nave, balas):
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
-            
             sys.exit()
-
         elif evento.type == pygame.KEYDOWN:
-             verificar_eventos_keydown(evento,nave)
-
+            verificar_eventos_keydown(evento, configuraciones, pantalla, nave, balas)
         elif evento.type == pygame.KEYUP:
-             verificar_eventos_keyup(evento,nave)  
+            verificar_eventos_keyup(evento, nave)
 
              
 
-def actualizar_pantalla(las_configuraciones,pantalla,nave):
+def actualizar_pantalla(las_configuraciones, pantalla, nave, balas):
         # .fill establece el color de fondo de una apntalla
         pantalla.blit(las_configuraciones.bg, (0,0))
-
+        for bala in balas.sprites():
+            bala.draw_bala()
         nave.blitme()
 
 

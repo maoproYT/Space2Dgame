@@ -2,6 +2,7 @@
 import pygame
 #from establece el archivo que esta importando
 import Funciones_Juego as Fc
+from pygame.sprite import Group
 from nave import Nave
 from configuraciones import Configuraciones
 def run_game():
@@ -17,16 +18,18 @@ def run_game():
     pygame.display.set_caption("el espacio cideral")
     
     navecita = Nave(las_configuraciones,pantalla)
-    
+    # Crea un grupo para almacenar las balas
+    balas = Group()
 
     
 
     #bucle inicial del juego
     while True:
 
-         Fc.verificar_eventos(navecita)
+         Fc.verificar_eventos(las_configuraciones,pantalla,navecita,balas)
          navecita.update()
-         Fc.actualizar_pantalla(las_configuraciones,pantalla,navecita)
+         balas.update()
+         Fc.actualizar_pantalla(las_configuraciones,pantalla,navecita,balas)
         
 
   
