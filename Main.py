@@ -25,10 +25,18 @@ def run_game():
 
     #bucle inicial del juego
     while True:
-
+          
          Fc.verificar_eventos(las_configuraciones,pantalla,navecita,balas)
          navecita.update()
          balas.update()
+
+         #Deshacer  balas que salen de la pantalla
+         for bala in balas.copy():
+              if bala.rect.bottom <=0:
+                   balas.remove(bala)
+          
+              
+         print(len(balas))
          Fc.actualizar_pantalla(las_configuraciones,pantalla,navecita,balas)
         
 

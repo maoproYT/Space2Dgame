@@ -19,6 +19,7 @@ class Bala( Sprite):
         self.color = configuraciones.bala_color
         self.factor_velocidad = configuraciones.bala_factor_velocidad
 
+    #Simplemente como las dimensiones son inversas pues es -y para la dirección de la bala
     def update(self):
         self.y -= self.factor_velocidad
         self.rect.y = self.y 
