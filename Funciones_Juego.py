@@ -13,8 +13,9 @@ def verificar_eventos_keydown(event, configuraciones, pantalla, nave, balas):
      if event.key == pygame.K_DOWN:
           nave.moving_down = True
      if event.key == pygame.K_SPACE:
-          nueva_bala = Bala(configuraciones, pantalla, nave)
-          balas.add(nueva_bala)
+          if len(balas) < configuraciones.balas_permitidas:
+            nueva_bala = Bala(configuraciones, pantalla, nave)
+            balas.add(nueva_bala)
      elif event.key == pygame.K_q:
           sys.exit()
           
