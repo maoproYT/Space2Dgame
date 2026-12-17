@@ -31,7 +31,7 @@ def run_game():
          
 
          #Deshacer  balas que salen de la pantalla
-         Fc.update_balas()
+         Fc.update_balas(balas)
           
               
          print(len(balas))

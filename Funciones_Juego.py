@@ -13,9 +13,7 @@ def verificar_eventos_keydown(event, configuraciones, pantalla, nave, balas):
      if event.key == pygame.K_DOWN:
           nave.moving_down = True
      if event.key == pygame.K_SPACE:
-          if len(balas) < configuraciones.balas_permitidas:
-            nueva_bala = Bala(configuraciones, pantalla, nave)
-            balas.add(nueva_bala)
+          fuego_bala(configuraciones,pantalla,nave,balas)
      elif event.key == pygame.K_q:
           sys.exit()
           
@@ -64,5 +62,10 @@ def update_balas(balas):
      for bala in balas.copy():
         if bala.rect.bottom <=0:
             balas.remove(bala)
+
+def fuego_bala(configuraciones,pantalla,nave,balas):
+    if len(balas) < configuraciones.balas_permitidas:
+        nueva_bala = Bala(configuraciones, pantalla, nave)
+        balas.add(nueva_bala)
 
     

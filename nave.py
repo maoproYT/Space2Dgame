@@ -23,7 +23,7 @@ class Nave():
 
         #Almacenar un valor decimal para el centro de la nave
         self.centerx = float(self.rect.centerx)
-        self.centery =float (self.rect.centery)
+        self.centery =float(self.rect.centery)
 
         #funcionamiento del movimiento
         self.moving_right = False
