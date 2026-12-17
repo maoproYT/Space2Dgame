@@ -33,6 +33,7 @@ def verificar_eventos_keyup(event,nave):
 
      
 def verificar_eventos(configuraciones, pantalla, nave, balas):
+    #los 3 casos
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             sys.exit()
@@ -46,6 +47,7 @@ def verificar_eventos(configuraciones, pantalla, nave, balas):
 def actualizar_pantalla(las_configuraciones, pantalla, nave, balas):
         # .fill establece el color de fondo de una apntalla
         pantalla.blit(las_configuraciones.bg, (0,0))
+        #el bucle de salida de las balas
         for bala in balas.sprites():
             bala.draw_bala()
         nave.blitme()
@@ -54,6 +56,13 @@ def actualizar_pantalla(las_configuraciones, pantalla, nave, balas):
         # permite que se realizen los cambios
         pygame.display.flip()
 
-
+def update_balas(balas):
+     #actualiza la posicion de las balas
+     balas.update()
+     
+              #Deshacer  balas que salen de la pantalla
+     for bala in balas.copy():
+        if bala.rect.bottom <=0:
+            balas.remove(bala)
 
     
