@@ -16,5 +16,6 @@ class Configuraciones():
         self.bala_height = 15
         self.bala_color = 255,255,0
 
+        #las balas máximas permitidas en pantalla
         self.balas_permitidas = 2
 

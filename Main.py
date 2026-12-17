@@ -22,7 +22,7 @@ def run_game():
     balas = Group()
 
     
-
+ 
     #bucle inicial del juego
     while True:
           
