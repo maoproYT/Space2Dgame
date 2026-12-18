@@ -38,7 +38,7 @@ def run_game():
           
               
          
-         Fc.actualizar_pantalla(las_configuraciones,pantalla,navecita,balas)
+         Fc.actualizar_pantalla(las_configuraciones,pantalla,navecita,balas,extraterrestre)
         
 
   

@@ -1,7 +1,7 @@
 import sys
 import pygame   
 from bala import Bala
-
+from extraterrestre import  Extraterrestre
 def verificar_eventos_keydown(event, configuraciones, pantalla, nave, balas):
      #pulsaciones de teclas
      if event.key == pygame.K_RIGHT:
@@ -42,13 +42,15 @@ def verificar_eventos(configuraciones, pantalla, nave, balas):
 
              
 
-def actualizar_pantalla(las_configuraciones, pantalla, nave, balas):
+def actualizar_pantalla(las_configuraciones, pantalla, nave, balas, extraterrestre):
         # .fill establece el color de fondo de una apntalla
         pantalla.blit(las_configuraciones.bg, (0,0))
         #el bucle de salida de las balas
         for bala in balas.sprites():
             bala.draw_bala()
         nave.blitme()
+        extraterrestre.blitme()
+        
 
 
         # permite que se realizen los cambios
