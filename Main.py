@@ -6,7 +6,6 @@ from pygame.sprite import Group
 from nave import Nave
 from configuraciones import Configuraciones
 #Trae al extraterrestre
-from extraterrestre import Extraterrestre
 def run_game():
     pygame.init()
     las_configuraciones = Configuraciones()
@@ -19,15 +18,15 @@ def run_game():
     
     #set_caption establece la barra de título
     pygame.display.set_caption("el espacio cideral")
-    
+    #creacion de navee, balas y extraterrestre
     navecita = Nave(las_configuraciones,pantalla)
     # Crea un grupo para almacenar las balas
     balas = Group()
-    extraterrestre = Extraterrestre(las_configuraciones,pantalla)
-    
- 
+    extraterrestres =  Group()    
+
+    Fc.crear_flota(las_configuraciones,pantalla,extraterrestres)
     #bucle inicial del juego
-    while True:
+    while True: 
           
          Fc.verificar_eventos(las_configuraciones,pantalla,navecita,balas)
          navecita.update()
@@ -38,7 +37,7 @@ def run_game():
           
               
          
-         Fc.actualizar_pantalla(las_configuraciones,pantalla,navecita,balas,extraterrestre)
+         Fc.actualizar_pantalla(las_configuraciones,pantalla,navecita,balas, extraterrestres)
         
 
   

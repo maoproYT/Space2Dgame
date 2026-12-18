@@ -42,14 +42,14 @@ def verificar_eventos(configuraciones, pantalla, nave, balas):
 
              
 
-def actualizar_pantalla(las_configuraciones, pantalla, nave, balas, extraterrestre):
+def actualizar_pantalla(las_configuraciones, pantalla, nave, balas, extraterrestres):
         # .fill establece el color de fondo de una apntalla
         pantalla.blit(las_configuraciones.bg, (0,0))
         #el bucle de salida de las balas
         for bala in balas.sprites():
             bala.draw_bala()
         nave.blitme()
-        extraterrestre.blitme()
+        extraterrestres.draw(pantalla)
         
 
 
@@ -70,4 +70,17 @@ def fuego_bala(configuraciones,pantalla,nave,balas):
         nueva_bala = Bala(configuraciones, pantalla, nave)
         balas.add(nueva_bala)
 
-    
+def crear_flota(configuraciones,pantalla,extraterrestres):
+     
+     #crea un alien y encuentra el numero de extraterrestres
+    extraterrestre = Extraterrestre(configuraciones, pantalla)
+    extraterrestre_width = extraterrestre.rect.width
+    espacio_disponible_x = configuraciones.screen_width - 2 * extraterrestre_width
+    numero_extraterrestre_x = int(espacio_disponible_x / (2 * extraterrestre_width))
+
+    #crear fila de aliens
+    for extraterrestre_numero in range(numero_extraterrestre_x):
+         extraterrestre = Extraterrestre(configuraciones, pantalla)
+         extraterrestre.x = extraterrestre_width + 2 * extraterrestre_width * extraterrestre_numero
+         extraterrestre.rect.x = extraterrestre.x
+         extraterrestres.add(extraterrestre)

@@ -1,6 +1,6 @@
 import pygame
 from pygame.sprite import Sprite
-class Extraterrestre():
+class Extraterrestre(Sprite):
     def __init__(self,configuraciones,pantalla):
         super(Extraterrestre,self).__init__()
         self.pantalla = pantalla
@@ -10,9 +10,9 @@ class Extraterrestre():
         #cargar la imagen del extraterrestre y sus dimensiones
         self.extraterreste_width = 80
         self.extraterreste_lenght = 100
-        self.extraterreste_appearence = pygame.image.load("Imagenes/extraterrestre.png")
-        self.extraterreste_appearence = pygame.transform.scale(self.extraterreste_appearence,(self.extraterreste_width, self.extraterreste_lenght))
-        self.rect = self.extraterreste_appearence.get_rect()
+        self.image  = pygame.image.load("Imagenes/extraterrestre.png").convert_alpha()
+        self.image  = pygame.transform.scale(self.image ,(self.extraterreste_width, self.extraterreste_lenght))
+        self.rect = self.image .get_rect()
         self.pantalla_rect = self.pantalla.get_rect()
 
         #Establecer posicion inicial
@@ -23,4 +23,4 @@ class Extraterrestre():
 
     def blitme(self):
         #Mostrar extraterrestre en la pantalla
-        self.pantalla.blit(self.extraterreste_appearence,self.rect  )
+        self.pantalla.blit(self.image ,self.rect  )
