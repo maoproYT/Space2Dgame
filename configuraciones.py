@@ -19,8 +19,9 @@ class Configuraciones():
         #las balas máximas permitidas en pantalla
         self.balas_permitidas = 2
 
-        #Extraterrestre caracteristicas
-        self.extraterreste_width = 80
-        self.extraterreste_lenght = 100
-        self.extraterreste_appearence = pygame.image.load("Imagenes/extraterrestre.png")
+        #Extraterrestre configuración  velocidad
+        
         self.velocidad_extraterrestre = 0.8
+
+        #Posición extraterrestre
+        self.x = float(self.rect.x)

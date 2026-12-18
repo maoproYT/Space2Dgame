@@ -19,3 +19,7 @@ class Extraterrestre():
 
         self.rect.x = self.extraterreste_width
         self.rect.y = self.extraterreste_lenght
+
+    def blitme(self):
+        #Mostrar extraterrestre en la pantalla
+        self.pantalla.blit(self.extraterreste_appearence,self.rect)
