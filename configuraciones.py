@@ -23,5 +23,4 @@ class Configuraciones():
         
         self.velocidad_extraterrestre = 0.8
 
-        #Posición extraterrestre
-        self.x = float(self.rect.x)
+        

@@ -11,7 +11,7 @@ class Extraterrestre():
         self.extraterreste_width = 80
         self.extraterreste_lenght = 100
         self.extraterreste_appearence = pygame.image.load("Imagenes/extraterrestre.png")
-        self.extraterreste_appearence = pygame.transform.scale(self.extraterreste_appearence(self.extraterreste_width, self.extraterreste_lenght))
+        self.extraterreste_appearence = pygame.transform.scale(self.extraterreste_appearence,(self.extraterreste_width, self.extraterreste_lenght))
         self.rect = self.extraterreste_appearence.get_rect()
         self.pantalla_rect = self.pantalla.get_rect()
 
@@ -19,7 +19,8 @@ class Extraterrestre():
 
         self.rect.x = self.extraterreste_width
         self.rect.y = self.extraterreste_lenght
+        self.x = float(self.rect.x)
 
     def blitme(self):
         #Mostrar extraterrestre en la pantalla
-        self.pantalla.blit(self.extraterreste_appearence,self.rect)
+        self.pantalla.blit(self.extraterreste_appearence,self.rect  )

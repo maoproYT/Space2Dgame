@@ -5,9 +5,12 @@ import Funciones_Juego as Fc
 from pygame.sprite import Group
 from nave import Nave
 from configuraciones import Configuraciones
+#Trae al extraterrestre
+from extraterrestre import Extraterrestre
 def run_game():
     pygame.init()
     las_configuraciones = Configuraciones()
+    
 
     #set_mode establece las dimensiones
     pantalla = pygame.display.set_mode((
@@ -20,7 +23,7 @@ def run_game():
     navecita = Nave(las_configuraciones,pantalla)
     # Crea un grupo para almacenar las balas
     balas = Group()
-
+    extraterrestre = Extraterrestre(las_configuraciones,pantalla)
     
  
     #bucle inicial del juego
@@ -34,7 +37,7 @@ def run_game():
          Fc.update_balas(balas)
           
               
-         print(len(balas))
+         
          Fc.actualizar_pantalla(las_configuraciones,pantalla,navecita,balas)
         
 
