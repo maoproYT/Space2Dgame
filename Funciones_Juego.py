@@ -71,18 +71,23 @@ def fuego_bala(configuraciones,pantalla,nave,balas):
         balas.add(nueva_bala)
         configuraciones.sonido_bala.play(maxtime = 400)
 
+def obtener_numero_extraterrestre(configuraciones,extraterrestre_width):
+    #establece el numero de extraterrestres por fila
+    espacio_disponible_x = configuraciones.screen_width - extraterrestre_width
+    numero_extraterrestre_x = int(espacio_disponible_x / (1.5 * extraterrestre_width))
+    return numero_extraterrestre_x
 
-def crear_flota(configuraciones,pantalla,extraterrestres):
-     
-     #crea un alien y encuentra el numero de extraterrestres
+def crear_extraterrestre(configuraciones,pantalla,extraterrestres,extraterrestre_numero):
     extraterrestre = Extraterrestre(configuraciones, pantalla)
     extraterrestre_width = extraterrestre.rect.width
-    espacio_disponible_x = configuraciones.screen_width -  extraterrestre_width
-    numero_extraterrestre_x = int(espacio_disponible_x / ( extraterrestre_width))
+    extraterrestre.x = extraterrestre_width + 1.5 * extraterrestre_width * extraterrestre_numero
+    extraterrestre.rect.x = extraterrestre.x
+    extraterrestres.add(extraterrestre)
+
+def crear_flota(configuraciones,pantalla,extraterrestres):
+    extraterrestre = Extraterrestre(configuraciones, pantalla)
+    numero_extraterrestre_x = obtener_numero_extraterrestre(configuraciones, extraterrestre.rect.width)
 
     #crear fila de aliens
     for extraterrestre_numero in range(numero_extraterrestre_x):
-         extraterrestre = Extraterrestre(configuraciones, pantalla)
-         extraterrestre.x = extraterrestre_width + 2.5 * extraterrestre_width * extraterrestre_numero
-         extraterrestre.rect.x = extraterrestre.x
-         extraterrestres.add(extraterrestre)
+        crear_extraterrestre(configuraciones,pantalla,extraterrestres,extraterrestre_numero)

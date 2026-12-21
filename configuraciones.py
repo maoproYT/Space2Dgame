@@ -8,7 +8,7 @@ class Configuraciones():
         self.bg =pygame.transform.scale(self.bg, (self.screen_width, self.screen_height))
 
         #Configuración velocidades de la nave
-        self.factor_velocidad_nave = 1.2
+        self.factor_velocidad_nave = 1.1
 
         #Configuración de las Balas
         self.bala_factor_velocidad = 0.80
