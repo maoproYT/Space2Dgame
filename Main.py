@@ -25,9 +25,11 @@ def run_game():
     extraterrestres =  Group()    
 
     Fc.crear_flota(las_configuraciones,pantalla,extraterrestres)
+    #Framerate
+    reloj_de_frames = pygame.time.Clock()
     #bucle inicial del juego
     while True: 
-          
+         reloj_de_frames.tick(60) 
          Fc.verificar_eventos(las_configuraciones,pantalla,navecita,balas)
          navecita.update()
          
