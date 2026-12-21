@@ -69,18 +69,20 @@ def fuego_bala(configuraciones,pantalla,nave,balas):
     if len(balas) < configuraciones.balas_permitidas:
         nueva_bala = Bala(configuraciones, pantalla, nave)
         balas.add(nueva_bala)
+        configuraciones.sonido_bala.play(maxtime = 400)
+
 
 def crear_flota(configuraciones,pantalla,extraterrestres):
      
      #crea un alien y encuentra el numero de extraterrestres
     extraterrestre = Extraterrestre(configuraciones, pantalla)
     extraterrestre_width = extraterrestre.rect.width
-    espacio_disponible_x = configuraciones.screen_width - 2 * extraterrestre_width
-    numero_extraterrestre_x = int(espacio_disponible_x / (2 * extraterrestre_width))
+    espacio_disponible_x = configuraciones.screen_width -  extraterrestre_width
+    numero_extraterrestre_x = int(espacio_disponible_x / ( extraterrestre_width))
 
     #crear fila de aliens
     for extraterrestre_numero in range(numero_extraterrestre_x):
          extraterrestre = Extraterrestre(configuraciones, pantalla)
-         extraterrestre.x = extraterrestre_width + 2 * extraterrestre_width * extraterrestre_numero
+         extraterrestre.x = extraterrestre_width + 2.5 * extraterrestre_width * extraterrestre_numero
          extraterrestre.rect.x = extraterrestre.x
          extraterrestres.add(extraterrestre)
