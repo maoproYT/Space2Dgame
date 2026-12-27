@@ -99,7 +99,7 @@ def crear_flota(configuraciones,pantalla,extraterrestres,nave):
     for numero_fila in range(numero_filas):
         for extraterrestre_numero in range(numero_extraterrestre_x):
            crear_extraterrestre(configuraciones,pantalla,extraterrestres,extraterrestre_numero,numero_fila)
-    print("pantalla:", configuraciones.screen_height,
-      "alien:", extraterrestre.rect.height,
-      "nave:", nave.rect.height,
-      "filas:", numero_filas)
+
+def update_extraterrestres(extraterrestres):
+    #actualiza la posición de todos los extraterrestres
+    extraterrestres.update()

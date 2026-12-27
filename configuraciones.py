@@ -24,6 +24,6 @@ class Configuraciones():
 
         #Extraterrestre configuración  velocidad
         
-        self.velocidad_extraterrestre = 0.8
+        self.velocidad_extraterrestre = 1.5
 
         

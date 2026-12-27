@@ -36,6 +36,7 @@ def run_game():
 
          #Deshacer  balas que salen de la pantalla
          Fc.update_balas(balas)
+         Fc.update_extraterrestres(extraterrestres)
           
               
          
