@@ -56,7 +56,7 @@ def actualizar_pantalla(las_configuraciones, pantalla, nave, balas, extraterrest
         # permite que se realizen los cambios
         pygame.display.flip()
 
-def update_balas(balas):
+def update_balas(balas, extraterrestres):
      #actualiza la posicion de las balas
      balas.update()
      
@@ -64,6 +64,10 @@ def update_balas(balas):
      for bala in balas.copy():
         if bala.rect.bottom <=0:
             balas.remove(bala)
+        #y si hago daño
+        
+     colisiones = pygame.sprite.groupcollide(balas, extraterrestres, True, True)
+        
 
 def fuego_bala(configuraciones,pantalla,nave,balas):
     if len(balas) < configuraciones.balas_permitidas:
