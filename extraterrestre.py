@@ -27,8 +27,8 @@ class Extraterrestre(Sprite):
         #mueve el extraterrestre a la derecha
 
     def revisar_bordes(self):
-        self.pantalla.rect = self.pantalla.get_rect()
-        if self.rect.right >= self.pantalla_rect:
+        self.pantalla_rect = self.pantalla.get_rect()
+        if self.rect.right > self.pantalla_rect.right:
             return True
         elif self.rect.left <= 0:
             return True

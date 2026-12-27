@@ -102,12 +102,16 @@ def crear_flota(configuraciones,pantalla,extraterrestres,nave):
 
 def update_extraterrestres(configuraciones,extraterrestres):
     #actualiza la posición de todos los extraterrestres
-    comprobar_borde(configuraciones,extraterrestres)
+    revisar_bordes(configuraciones,extraterrestres)
     extraterrestres.update()
 
-
-def comprobar_borde(configuraciones, extraterrestres):
+def cambiar_direccion(configuraciones, extraterrestres):
     for extraterrestre in extraterrestres.sprites():
-        if extraterrestre.comprobar_borde():
-            configuraciones.grupo_direccionreccion *= -1
+        extraterrestre.rect.y += configuraciones.velocidad_caida
+    configuraciones.grupo_direccion *= -1
+
+def revisar_bordes(configuraciones, extraterrestres):
+    for extraterrestre in extraterrestres.sprites():
+        if extraterrestre.revisar_bordes():
+            cambiar_direccion(configuraciones, extraterrestres)
             break
