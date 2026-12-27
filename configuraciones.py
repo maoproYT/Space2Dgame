@@ -22,8 +22,10 @@ class Configuraciones():
         #las balas máximas permitidas en pantalla
         self.balas_permitidas = 3
 
-        #Extraterrestre configuración  velocidad
-        
+        #Extraterrestre configuración  velocidad si es positiva derecha, negativa izquierda
         self.velocidad_extraterrestre = 1.5
-
+           #es la velocidad de caida
+        self.velocidad_caida = 10
+        self.grupo_direccion = 1
+        #es la velocidad de caida
         

@@ -100,6 +100,14 @@ def crear_flota(configuraciones,pantalla,extraterrestres,nave):
         for extraterrestre_numero in range(numero_extraterrestre_x):
            crear_extraterrestre(configuraciones,pantalla,extraterrestres,extraterrestre_numero,numero_fila)
 
-def update_extraterrestres(extraterrestres):
+def update_extraterrestres(configuraciones,extraterrestres):
     #actualiza la posición de todos los extraterrestres
+    comprobar_borde(configuraciones,extraterrestres)
     extraterrestres.update()
+
+
+def comprobar_borde(configuraciones, extraterrestres):
+    for extraterrestre in extraterrestres.sprites():
+        if extraterrestre.comprobar_borde():
+            configuraciones.grupo_direccionreccion *= -1
+            break
