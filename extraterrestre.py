@@ -8,8 +8,8 @@ class Extraterrestre(Sprite):
 
 
         #cargar la imagen del extraterrestre y sus dimensiones
-        self.extraterreste_width = 80
-        self.extraterreste_lenght = 100
+        self.extraterreste_width = 70
+        self.extraterreste_lenght = 60
         self.image  = pygame.image.load("Imagenes/extraterrestre.png").convert_alpha()
         self.image  = pygame.transform.scale(self.image ,(self.extraterreste_width, self.extraterreste_lenght))
         self.rect = self.image .get_rect()

@@ -69,7 +69,7 @@ def fuego_bala(configuraciones,pantalla,nave,balas):
     if len(balas) < configuraciones.balas_permitidas:
         nueva_bala = Bala(configuraciones, pantalla, nave)
         balas.add(nueva_bala)
-        configuraciones.sonido_bala.play(maxtime = 400)
+        configuraciones.sonido_bala.play(maxtime = 500)
 
 def obtener_numero_extraterrestre(configuraciones,extraterrestre_width):
     #establece el numero de extraterrestres por fila
@@ -77,17 +77,29 @@ def obtener_numero_extraterrestre(configuraciones,extraterrestre_width):
     numero_extraterrestre_x = int(espacio_disponible_x / (1.5 * extraterrestre_width))
     return numero_extraterrestre_x
 
-def crear_extraterrestre(configuraciones,pantalla,extraterrestres,extraterrestre_numero):
+def obtener_numero_filas(configuraciones,nave_height,extraterrestre_height):
+    #la cantidad de finlas que caben en la pantalla
+    espacio_disponible_y = (configuraciones.screen_height - (3* extraterrestre_height) - nave_height)
+    numero_filas = int(espacio_disponible_y / (2 * extraterrestre_height))
+    return numero_filas
+
+def crear_extraterrestre(configuraciones,pantalla,extraterrestres,extraterrestre_numero, numero_fila):
     extraterrestre = Extraterrestre(configuraciones, pantalla)
     extraterrestre_width = extraterrestre.rect.width
     extraterrestre.x = extraterrestre_width + 1.5 * extraterrestre_width * extraterrestre_numero
     extraterrestre.rect.x = extraterrestre.x
+    extraterrestre.rect.y = extraterrestre.rect.height + 2 * extraterrestre.rect.height * numero_fila
     extraterrestres.add(extraterrestre)
 
-def crear_flota(configuraciones,pantalla,extraterrestres):
+def crear_flota(configuraciones,pantalla,extraterrestres,nave):
     extraterrestre = Extraterrestre(configuraciones, pantalla)
     numero_extraterrestre_x = obtener_numero_extraterrestre(configuraciones, extraterrestre.rect.width)
-
+    numero_filas = obtener_numero_filas(configuraciones, nave.rect.height, extraterrestre.rect.height)
     #crear fila de aliens
-    for extraterrestre_numero in range(numero_extraterrestre_x):
-        crear_extraterrestre(configuraciones,pantalla,extraterrestres,extraterrestre_numero)
+    for numero_fila in range(numero_filas):
+        for extraterrestre_numero in range(numero_extraterrestre_x):
+           crear_extraterrestre(configuraciones,pantalla,extraterrestres,extraterrestre_numero,numero_fila)
+    print("pantalla:", configuraciones.screen_height,
+      "alien:", extraterrestre.rect.height,
+      "nave:", nave.rect.height,
+      "filas:", numero_filas)

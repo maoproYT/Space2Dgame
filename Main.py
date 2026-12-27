@@ -24,7 +24,7 @@ def run_game():
     balas = Group()
     extraterrestres =  Group()    
 
-    Fc.crear_flota(las_configuraciones,pantalla,extraterrestres)
+    Fc.crear_flota(las_configuraciones,pantalla,extraterrestres, navecita )
     #Framerate
     reloj_de_frames = pygame.time.Clock()
     #bucle inicial del juego
