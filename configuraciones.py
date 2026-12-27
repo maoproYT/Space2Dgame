@@ -18,6 +18,7 @@ class Configuraciones():
 
 
         self.sonido_bala = pygame.mixer.Sound("Sonidos/sonido_bala.mp3")
+        self.sonido_choque = pygame.mixer.Sound("Sonidos/Explosion_Choque.mp3")
         self.sonido_bala.set_volume 
         #las balas máximas permitidas en pantalla
         self.balas_permitidas = 3
