@@ -26,6 +26,6 @@ class Extraterrestre(Sprite):
         self.pantalla.blit(self.image ,self.rect  )
         #mueve el extraterrestre a la derecha
     def update(self):
-        if self.rect.x < self.pantalla_rect.right:
+        if self.rect.right < self.pantalla_rect.right:
             self.x +=self.configuraciones.velocidad_extraterrestre
             self.rect.x = self.x
