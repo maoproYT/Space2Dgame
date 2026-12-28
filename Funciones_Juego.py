@@ -56,7 +56,7 @@ def actualizar_pantalla(las_configuraciones, pantalla, nave, balas, extraterrest
         # permite que se realizen los cambios
         pygame.display.flip()
 
-def update_balas(balas, extraterrestres):
+def update_balas(configuraciones,balas, extraterrestres):
      #actualiza la posicion de las balas
      balas.update()
      
@@ -67,6 +67,9 @@ def update_balas(balas, extraterrestres):
         #y si hago daño
         
      colisiones = pygame.sprite.groupcollide(balas, extraterrestres, True, True)
+     for choque in colisiones.values():
+         for extraterrestre in choque:
+             configuraciones.sonido_choque.play(maxtime = 250)
         
 
 def fuego_bala(configuraciones,pantalla,nave,balas):
@@ -113,6 +116,8 @@ def cambiar_direccion(configuraciones, extraterrestres):
     for extraterrestre in extraterrestres.sprites():
         extraterrestre.rect.y += configuraciones.velocidad_caida
     configuraciones.grupo_direccion *= -1
+
+
 
 def revisar_bordes(configuraciones, extraterrestres):
     for extraterrestre in extraterrestres.sprites():

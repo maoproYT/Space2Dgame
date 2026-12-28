@@ -30,6 +30,7 @@ class Nave():
         self.moving_left = False
         self.moving_down = False
         self.moving_up = False
+        self.shooting = True
 
     def update(self):
         #el funcionamiento del movimiento y limitantes
@@ -39,7 +40,7 @@ class Nave():
             self.centerx -=self.configuraciones.factor_velocidad_nave
         if self.moving_down and self.rect.bottom < self.pantalla_rect.bottom:
             self.centery +=self.configuraciones.factor_velocidad_nave
-        if self.moving_up and self.rect.top > self.pantalla_rect.top:
+        if self.moving_up and self.rect.top > (self.pantalla_rect.top /2):
             self.centery -=self.configuraciones.factor_velocidad_nave
 
         #Actualizarlo desde self.center

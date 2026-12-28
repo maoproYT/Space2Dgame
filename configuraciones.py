@@ -14,7 +14,7 @@ class Configuraciones():
         self.bala_factor_velocidad = 9
         self.bala_width = 3
         self.bala_height = 15
-        self.bala_color = 255,255,0
+        self.bala_color = 100,255,0
 
 
         self.sonido_bala = pygame.mixer.Sound("Sonidos/sonido_bala.mp3")
@@ -24,7 +24,7 @@ class Configuraciones():
         self.balas_permitidas = 3
 
         #Extraterrestre configuración  velocidad si es positiva derecha, negativa izquierda
-        self.velocidad_extraterrestre = 1.5
+        self.velocidad_extraterrestre = 3
            #es la velocidad de caida
         self.velocidad_caida = 10
         self.grupo_direccion = 1
