@@ -23,7 +23,7 @@ class Bala( Sprite):
     def update(self):
         self.y -= self.factor_velocidad
         self.rect.y = self.y 
-
+    
     def draw_bala(self):
-        #la apariencia de la bala
+        #la apariencia de la bala y caracteristicas
         pygame.draw.rect(self.pantalla,self.color, self.rect)

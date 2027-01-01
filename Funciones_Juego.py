@@ -64,18 +64,22 @@ def update_balas(configuraciones,pantalla,nave,balas, extraterrestres):
      for bala in balas.copy():
         if bala.rect.bottom <=0:
             balas.remove(bala)
+
+     check_bala_colision(configuraciones,pantalla,nave,extraterrestres,balas)
         #y si hago daño
         
-     colisiones = pygame.sprite.groupcollide(balas, extraterrestres, True, True)
-     for choque in colisiones.values():
-         for extraterrestre in choque:
-             configuraciones.sonido_choque.play(maxtime = 250)
-     if len(extraterrestres) == 0:
-         ##destrur balas existentes y crea nueva flota
-             balas.empty()
-             crear_flota(configuraciones,pantalla,extraterrestres,nave  )
              
-        
+def check_bala_colision(configuraciones,pantalla,nave,extraterrestres,balas):
+    colisiones = pygame.sprite.groupcollide(balas, extraterrestres, True, True)
+    for choque in colisiones.values():
+        for extraterrestre in choque:
+            configuraciones.sonido_choque.play(maxtime = 300)
+    if len(extraterrestres) == 0:
+             ##destrur balas existentes y crea nueva flota
+        balas.empty()
+        crear_flota(configuraciones,pantalla,extraterrestres,nave  )
+    
+    ...
 
 def fuego_bala(configuraciones,pantalla,nave,balas):
     if len(balas) < configuraciones.balas_permitidas:
