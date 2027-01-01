@@ -80,8 +80,11 @@ def check_bala_colision(configuraciones,pantalla,nave,extraterrestres,balas):
         crear_flota(configuraciones,pantalla,extraterrestres,nave  )
     
 
-def colision_alien_nave(configuraciones,pantalla,nave,extraterrestres):
-    colisiones = pygame.sprote.groupcollide(nave,extraterrestres, True, True)
+
+
+
+
+
 def fuego_bala(configuraciones,pantalla,nave,balas):
     if len(balas) < configuraciones.balas_permitidas:
         nueva_bala = Bala(configuraciones, pantalla, nave)
@@ -117,11 +120,13 @@ def crear_flota(configuraciones,pantalla,extraterrestres,nave):
         for extraterrestre_numero in range(numero_extraterrestre_x):
            crear_extraterrestre(configuraciones,pantalla,extraterrestres,extraterrestre_numero,numero_fila)
 
-def update_extraterrestres(configuraciones,extraterrestres):
+def update_extraterrestres(configuraciones,nave,extraterrestres):
     #actualiza la posición de todos los extraterrestres
     revisar_bordes(configuraciones,extraterrestres)
     extraterrestres.update()
 
+    if pygame.sprite.spritecollideany(nave,extraterrestres):
+            print("Nave dañada")
 def cambiar_direccion(configuraciones, extraterrestres):
     for extraterrestre in extraterrestres.sprites():
         extraterrestre.rect.y += configuraciones.velocidad_caida
