@@ -4,15 +4,18 @@ import pygame
 
 #funcionamiento de la nave
 class Nave():
+    imagen = None
     def __init__(self, configuraciones,pantalla):
         self.configuraciones = configuraciones
         self.pantalla = pantalla
         self.height = 100
         self.width = 80
     #cargar imagen rect(rectangle) 
-        self.imagen = pygame.image.load("Imagenes/Nave_Alien.png")
-        self.imagen = pygame.transform.scale(self.imagen,
+        if Nave.imagen == None:
+            imagen = pygame.image.load("Imagenes/Nave_Alien.png").convert_alpha()
+            Nave.imagen =  pygame.transform.scale(imagen,
                                               (self.width, self.height))
+            
         self.rect = self.imagen.get_rect()
         self.pantalla_rect = pantalla.get_rect()
 
