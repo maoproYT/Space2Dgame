@@ -2,6 +2,7 @@
 import pygame
 #from establece el archivo que esta importando
 import Funciones_Juego as Fc
+from estadisticas import Estadisticas
 from pygame.sprite import Group
 from nave import Nave
 from configuraciones import Configuraciones
@@ -18,9 +19,15 @@ def run_game():
     
     #set_caption establece la barra de título
     pygame.display.set_caption("el espacio cideral")
+
+    #Instanciar estadisiticas
+    resultados = Estadisticas(las_configuraciones)
     #creacion de navee, balas y extraterrestre
+        # Crea un grupo para almacenar las balas
+
+     
+
     navecita = Nave(las_configuraciones,pantalla)
-    # Crea un grupo para almacenar las balas
     balas = Group()
     extraterrestres =  Group()    
 
@@ -36,7 +43,7 @@ def run_game():
 
          #Deshacer  balas que salen de la pantalla
          Fc.update_balas(las_configuraciones,pantalla,navecita,balas, extraterrestres)
-         Fc.update_extraterrestres(las_configuraciones,navecita,extraterrestres)
+         Fc.update_extraterrestres(las_configuraciones,resultados,pantalla,navecita,extraterrestres, balas)
               
          
          Fc.actualizar_pantalla(las_configuraciones,pantalla,navecita,balas, extraterrestres)

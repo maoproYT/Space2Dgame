@@ -1,6 +1,7 @@
 import sys
 import pygame   
 from bala import Bala
+from time import sleep
 from extraterrestre import  Extraterrestre
 def verificar_eventos_keydown(event, configuraciones, pantalla, nave, balas):
      #pulsaciones de teclas
@@ -120,19 +121,35 @@ def crear_flota(configuraciones,pantalla,extraterrestres,nave):
         for extraterrestre_numero in range(numero_extraterrestre_x):
            crear_extraterrestre(configuraciones,pantalla,extraterrestres,extraterrestre_numero,numero_fila)
 
-def update_extraterrestres(configuraciones,nave,extraterrestres):
+def update_extraterrestres(configuraciones,estadisticas,pantalla,nave,extraterrestres,balas):
     #actualiza la posición de todos los extraterrestres
     revisar_bordes(configuraciones,extraterrestres)
     extraterrestres.update()
 
     if pygame.sprite.spritecollideany(nave,extraterrestres):
-            print("Nave dañada")
+            nave_daño(configuraciones, estadisticas,pantalla,nave,extraterrestres,balas)
+
+
+            
 def cambiar_direccion(configuraciones, extraterrestres):
     for extraterrestre in extraterrestres.sprites():
         extraterrestre.rect.y += configuraciones.velocidad_caida
     configuraciones.grupo_direccion *= -1
 
+def nave_daño(configuraciones, estadisticas,pantalla,nave,extraterrestres,balas):
+    #responde al daño recibido 
+    estadisticas.naves_restantes -= 1
 
+    #vacia la lista de extraterrestres y balas
+    extraterrestres.empty()
+    balas.empty()
+
+    #crea una nueva flota y centra la nave
+    crear_flota(configuraciones,pantalla,extraterrestres,nave)
+    nave.centrar_nave()
+
+    #Pausa
+    sleep(0.5)
 
 def revisar_bordes(configuraciones, extraterrestres):
     for extraterrestre in extraterrestres.sprites():
