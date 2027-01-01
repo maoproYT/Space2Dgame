@@ -79,8 +79,9 @@ def check_bala_colision(configuraciones,pantalla,nave,extraterrestres,balas):
         balas.empty()
         crear_flota(configuraciones,pantalla,extraterrestres,nave  )
     
-    ...
 
+def colision_alien_nave(configuraciones,pantalla,nave,extraterrestres):
+    colisiones = pygame.sprote.groupcollide(nave,extraterrestres, True, True)
 def fuego_bala(configuraciones,pantalla,nave,balas):
     if len(balas) < configuraciones.balas_permitidas:
         nueva_bala = Bala(configuraciones, pantalla, nave)

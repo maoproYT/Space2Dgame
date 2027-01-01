@@ -30,3 +30,5 @@ class Configuraciones():
         self.grupo_direccion = 1
         #es la velocidad de caida
         
+        #sonido colision muerte
+        self.muerte = ("Sonidos/muerte.mp3")
