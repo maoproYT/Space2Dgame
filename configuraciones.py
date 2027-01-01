@@ -9,6 +9,7 @@ class Configuraciones():
 
         #Configuración velocidades de la nave
         self.factor_velocidad_nave = 10
+        self.cantidad_naves = 3
 
         #Configuración de las Balas
         self.bala_factor_velocidad = 10
