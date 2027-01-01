@@ -11,7 +11,7 @@ class Configuraciones():
         self.factor_velocidad_nave = 10
 
         #Configuración de las Balas
-        self.bala_factor_velocidad = 9
+        self.bala_factor_velocidad = 10
         self.bala_width = 3
         self.bala_height = 15
         self.bala_color = 100,255,0

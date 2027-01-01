@@ -73,7 +73,7 @@ def update_balas(configuraciones,pantalla,nave,balas, extraterrestres):
      if len(extraterrestres) == 0:
          ##destrur balas existentes y crea nueva flota
              balas.empty()
-             crear_flota(configuraciones,pantalla,nave,extraterrestres)
+             crear_flota(configuraciones,pantalla,extraterrestres,nave  )
              
         
 
